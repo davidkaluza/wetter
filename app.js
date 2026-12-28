@@ -167,8 +167,8 @@ function renderWeek() {
 }
 
 /* ---------- Radar (RainViewer) ---------- */
-const TILE = '/256/0/2/_/c.png';
-const frameUrl = f => `${RV.host}${f.path}/{z}/{x}/{y}/256/0/2/_/c.png`;
+const TILE = '/256/2/1_1.png';
+function frameUrl(f) { return `${RV.host}${f.path}/{z}/{x}/{y}/256/2/1_1.png`; }
 
 function initMap() {
   map = L.map('map', { zoomControl: false, attributionControl: false, zoomSnap: .5 })
