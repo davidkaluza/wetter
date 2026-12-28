@@ -103,6 +103,7 @@ body:has(#tab-radar.active) #main{overflow:hidden}
 
 /* Radar */
 .radar-wrap{position:relative; flex:1; min-height:0}
+img.rv-tiles{opacity:.85 !important}
 #map{position:absolute; inset:0; background:#0b0e14}
 .leaflet-container{background:#0b0e14; font:inherit}
 .leaflet-control-attribution{display:none}

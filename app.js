@@ -187,7 +187,7 @@ async function loadRadar() {
   if (!frames.length) return;
   fr = RV.radar.past.length - 1;                 // beim "Jetzt" starten
   if (!radarLayer) {
-    radarLayer = L.tileLayer(frameUrl(frames[fr]), { opacity: .8, zIndex: 450 }).addTo(map);
+    radarLayer = L.tileLayer(frameUrl(frames[fr]), { opacity: .85, zIndex: 450, className: 'rv-tiles' }).addTo(map);
   }
   radarLayer.setUrl(frameUrl(frames[fr]));
   showFrame(fr);
