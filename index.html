@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wetter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Wetter-App: Favoriten, Tages- & Wochenansicht, Sonnenstunden, Regen-Countdown, Radarkarte">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wetter">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">🌤 Wetter</div>
+    <button id="btn-edit" class="iconbtn" title="Favoriten bearbeiten">✎</button>
+  </header>
+
+  <nav class="chips" id="chips"></nav>
+
+  <main id="main">
+    <!-- HEUTE -->
+    <section id="tab-day" class="tab active">
+      <div class="locname">
+        <h1 id="loc-title">–</h1>
+        <div class="updated" id="updated"></div>
+      </div>
+
+      <div class="card now">
+        <div class="now-main">
+          <div class="now-icon" id="now-icon">⛅</div>
+          <div>
+            <div class="now-temp"><span id="now-temp">–</span>°</div>
+            <div class="now-text" id="now-text">lädt…</div>
+          </div>
+        </div>
+        <div class="now-meta">
+          <div><span>gefühlt</span><b id="now-feels">–</b></div>
+          <div><span>Wind</span><b id="now-wind">–</b></div>
+          <div><span>Luftfeuchte</span><b id="now-hum">–</b></div>
+          <div><span>Regen (1 h)</span><b id="now-prec">–</b></div>
+        </div>
+      </div>
+
+      <div class="card raincard" id="raincard">
+        <div class="rain-icon" id="rain-icon">🌦</div>
+        <div>
+          <div class="rain-title" id="rain-title">Regen-Check</div>
+          <div class="rain-sub" id="rain-sub">lädt…</div>
+        </div>
+      </div>
+
+      <div class="card sun">
+        <div class="sun-cell"><span>🌅</span><b id="sun-rise">–</b><i>Sonnenaufgang</i></div>
+        <div class="sun-cell"><span>🌇</span><b id="sun-set">–</b><i>Sonnenuntergang</i></div>
+        <div class="sun-cell"><span>☀️</span><b id="sun-hours">–</b><i>Sonnenstunden</i></div>
+        <div class="sun-cell"><span>🕐</span><b id="sun-day">–</b><i>Tageslicht</i></div>
+      </div>
+
+      <h2 class="sect">24 Stunden</h2>
+      <div class="hourly" id="hourly"></div>
+
+      <h2 class="sect">Details</h2>
+      <div class="card details" id="details"></div>
+    </section>
+
+    <!-- WOCHE -->
+    <section id="tab-week" class="tab">
+      <div class="locname">
+        <h1 id="loc-title-week">–</h1>
+        <div class="updated">7-Tage-Ausblick</div>
+      </div>
+      <div id="week" class="week"></div>
+    </section>
+
+    <!-- RADAR -->
+    <section id="tab-radar" class="tab">
+      <div class="radar-wrap">
+        <div id="map"></div>
+        <div class="radar-head">
+          <div class="radar-loc" id="radar-loc">Radar</div>
+          <div class="radar-cloud" id="radar-cloud">–</div>
+        </div>
+        <div class="radar-controls">
+          <button id="btn-play" class="iconbtn big">⏸</button>
+          <div class="timeline">
+            <input type="range" id="frameslider" min="0" max="0" value="0">
+            <div class="frametime" id="frametime">–</div>
+          </div>
+        </div>
+        <div class="strip-wrap">
+          <div class="strip" id="strip"></div>
+          <div class="strip-labels"><span>−2 h</span><span id="strip-now">jetzt</span><span>+2 h</span></div>
+          <div class="attrib">Radar © RainViewer · Karte © OSM/CARTO · Daten © Open-Meteo</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-tab="day" class="tabbtn active">Heute</button>
+    <button data-tab="week" class="tabbtn">Woche</button>
+    <button data-tab="radar" class="tabbtn">Radar</button>
+  </nav>
+</div>
+
+<!-- Favoriten-Suche -->
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <b>Ort hinzufügen</b>
+      <button id="btn-close-ov" class="iconbtn">✕</button>
+    </div>
+    <button id="btn-gps" class="gpsbtn">📍 Meinen Standort verwenden</button>
+    <input id="search" type="search" placeholder="Stadt oder Ort suchen…" autocomplete="off">
+    <div id="results" class="results"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
