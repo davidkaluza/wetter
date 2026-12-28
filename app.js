@@ -180,14 +180,29 @@ function initMap() {
 
 async function loadRadar() {
   if (!RV) {
-    try { RV = await fetch('https://api.rainviewer.com/public/weather-maps.json').then(r => r.json()); }
+    try { RV = await fetch('https://api.rainviewer.com/public/weather-maps.json?_=' + Date.now()).then(r => r.json()); }
     catch { $('#radar-cloud').textContent = 'Radar nicht verfügbar'; return; }
   }
   frames = [...RV.radar.past, ...RV.radar.nowcast];
   if (!frames.length) return;
   fr = RV.radar.past.length - 1;                 // beim "Jetzt" starten
   if (!radarLayer) {
-    radarLayer = L.tileLayer(frameUrl(frames[fr]), { opacity: .85, zIndex: 450, className: 'rv-tiles' }).addTo(map);
+    radarLayer = L.tileLayer(frameUrl(frames[fr]), { opacity: .85, zIndex: 450 }).addTo(map);
+    // Leaflet-Fix: aus dem Cache geladene Tiles feuern 'load' vor dem Listener
+    // → bleiben auf opacity 0. Nach dem Src-Setzen komplett-Tiles manuell abschließen.
+    const origCreate = radarLayer.createTile.bind(radarLayer);
+    radarLayer.createTile = function (coords, done) {
+      const tile = origCreate(coords, done);
+      tile.onload = null; tile.onerror = null;
+      const finish = () => {
+        tile.className += ' rv-tiles';
+        tile.style.opacity = radarLayer.options.opacity;
+        done(null, tile);
+      };
+      if (tile.complete && tile.naturalWidth) finish();
+      else { tile.onload = finish; tile.onerror = () => done(null, tile); }
+      return tile;
+    };
   }
   radarLayer.setUrl(frameUrl(frames[fr]));
   showFrame(fr);
