@@ -363,12 +363,13 @@ async function setLoc(l) {
   loc = l;
   $('#loc-title').textContent = l.name;
   $('#radar-loc').textContent = '🛰 ' + l.name;
-  if (map) { map.setView([l.lat, l.lon], 9); marker.setLatLng([l.lat, l.lon]); }
+  if (!map) initMap();
+  map.setView([l.lat, l.lon], 9); marker.setLatLng([l.lat, l.lon]);
   $('#hourly').innerHTML = $('#week').innerHTML = '<div class="card">lädt…</div>';
   W = await fetchWeather(l);
   renderDay(); renderWeek();
   sampleCache = null;
-  if (radarLayer) loadRadar();
+  loadRadar();
 }
 
 /* ---------- UI-Bindings ---------- */
