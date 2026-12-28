@@ -167,8 +167,8 @@ function renderWeek() {
 }
 
 /* ---------- Radar (RainViewer) ---------- */
-const TILE = '/256/2/1_1.png';   // {x}/{y}/{z} davor
-function frameUrl(f) { return `${RV.host}${f.path}/{x}/{y}/{z}/256/2/1_1.png`; }
+const TILE = '/{z}';   // wird zu /256/2/{x}/{y}/{z}/1_1.png
+function frameUrl(f) { return `${RV.host}${f.path}/256/2/{x}/{y}/{z}/1_1.png`; }
 
 function initMap() {
   map = L.map('map', { zoomControl: false, attributionControl: false, zoomSnap: .5 })
@@ -244,7 +244,7 @@ async function sampleFrames() {
   const out = [];
   for (const f of frames) {
     const img = new Image(); img.crossOrigin = 'anonymous';
-    const url = `${RV.host}${f.path}/${z}/${Math.floor(fx)}/${Math.floor(fy)}${TILE}`;
+    const url = `${RV.host}${f.path}${TILE}/${z}/${Math.floor(fx)}/${Math.floor(fy)}`;
     const im = await loadTile(img, url);
     let v = 0;
     if (im) {
